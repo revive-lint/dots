@@ -1,6 +1,7 @@
 package dots_test
 
 import (
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -115,6 +116,9 @@ func TestPackageWildcard(t *testing.T) {
 		"baz1.go",
 		"baz2.go",
 	}
+	if os.Getenv("GO111MODULE") == "off" {
+		files = append(files, "foo1.go", "foo2.go", "bar1.go")
+	}
 
 	if err != nil {
 		t.Fatal(err)
@@ -179,8 +183,12 @@ func TestResolvePackages(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(result) != 1 {
-		t.Fatalf("Matched different number of files: got=%v, want=%v", len(result), 1)
+	want := 1
+	if os.Getenv("GO111MODULE") == "off" {
+		want = 3
+	}
+	if len(result) != want {
+		t.Fatalf("Matched different number of files: got=%v, want=%v", len(result), want)
 	}
 	for _, pkg := range result {
 		if len(pkg) == 0 {
