@@ -33,9 +33,6 @@ linters:
 
   exclusions:
     warn-unused: true
-    paths:
-      # Test data, not linted.
-      - fixtures
     rules:
       - path: '(.+)_test\.go'
         linters:

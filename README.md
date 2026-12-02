@@ -64,7 +64,7 @@ dots.Resolve([]string{"./fixtures/bar/..."}, []string{"./fixture/foo/...", "./fi
 `dots` allow you to receive a slice of slices where each nested slice represents an individual package:
 
 ```go
-dots.ResolvePackages([]string{"github.com/revive-lint/dots/..."}, []string{})
+dots.ResolvePackages([]string{"./testdata/fixtures/dummy/..."}, []string{})
 ```
 
 So we will get the result:
@@ -72,29 +72,18 @@ So we will get the result:
 ```text
 [
   [
-    "$GOROOT/src/github.com/revive-lint/dots/fixtures/dummy/bar/bar1.go",
-    "$GOROOT/src/github.com/revive-lint/dots/fixtures/dummy/bar/bar2.go"
+    "testdata/fixtures/dummy/bar/bar1.go",
+    "testdata/fixtures/dummy/bar/bar2.go"
   ],
   [
-    "$GOROOT/src/github.com/revive-lint/dots/fixtures/dummy/baz/baz1.go",
-    "$GOROOT/src/github.com/revive-lint/dots/fixtures/dummy/baz/baz2.go",
-    "$GOROOT/src/github.com/revive-lint/dots/fixtures/dummy/baz/baz3.go"
+    "testdata/fixtures/dummy/baz/baz1.go",
+    "testdata/fixtures/dummy/baz/baz2.go",
+    "testdata/fixtures/dummy/baz/baz3.go"
   ],
   [
-    "$GOROOT/src/github.com/revive-lint/dots/fixtures/dummy/foo/foo1.go",
-    "$GOROOT/src/github.com/revive-lint/dots/fixtures/dummy/foo/foo2.go",
-    "$GOROOT/src/github.com/revive-lint/dots/fixtures/dummy/foo/foo3.go"
-  ],
-  [
-    "$GOROOT/src/github.com/revive-lint/dots/fixtures/pkg/baz/baz1.go",
-    "$GOROOT/src/github.com/revive-lint/dots/fixtures/pkg/baz/baz2.go"
-  ],
-  [
-    "$GOROOT/src/github.com/revive-lint/dots/fixtures/pkg/foo/foo1.go",
-    "$GOROOT/src/github.com/revive-lint/dots/fixtures/pkg/foo/foo2.go"
-  ],
-  [
-    "$GOROOT/src/github.com/revive-lint/dots/fixtures/pkg/foo/bar/bar1.go"
+    "testdata/fixtures/dummy/foo/foo1.go",
+    "testdata/fixtures/dummy/foo/foo2.go",
+    "testdata/fixtures/dummy/foo/foo3.go"
   ]
 ]
 ```

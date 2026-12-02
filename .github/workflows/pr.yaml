@@ -27,7 +27,7 @@ jobs:
 
       - name: Run gofmt
         run: |
-          find . -type f -name '*.go' -not -path './fixtures/*' -exec gofmt -w {} +
+          gofmt -w .
           git diff --exit-code
 
   tests:
