@@ -9,6 +9,8 @@ import (
 )
 
 func TestResolveNoArgs(t *testing.T) {
+	t.Chdir("testdata")
+
 	result, err := dots.Resolve([]string{}, []string{})
 	if err != nil {
 		t.Fatal(err)
@@ -19,6 +21,8 @@ func TestResolveNoArgs(t *testing.T) {
 }
 
 func TestResolve(t *testing.T) {
+	t.Chdir("testdata")
+
 	result, err := dots.Resolve([]string{"fixtures/dummy/..."}, []string{"fixtures/dummy/foo", "fixtures/dummy/UNKNOWN"})
 
 	files := []string{
@@ -47,6 +51,8 @@ func TestResolve(t *testing.T) {
 }
 
 func TestResolveTests(t *testing.T) {
+	t.Chdir("testdata")
+
 	result, err := dots.Resolve([]string{"fixtures/withtests/..."}, []string{})
 
 	files := []string{
@@ -73,6 +79,7 @@ func TestResolveTests(t *testing.T) {
 }
 
 func TestPackageResolve(t *testing.T) {
+	// Runs from the module root: the skip entry must be an existing file there.
 	result, err := dots.Resolve([]string{"github.com/revive-lint/dots"}, []string{"resolve_test.go"})
 
 	files := []string{
@@ -97,6 +104,8 @@ func TestPackageResolve(t *testing.T) {
 }
 
 func TestSkipWildcard(t *testing.T) {
+	t.Chdir("testdata")
+
 	result, err := dots.Resolve([]string{"fixtures/dummy/"}, []string{"fixtures/dummy/..."})
 
 	files := map[string]bool{}
@@ -110,7 +119,9 @@ func TestSkipWildcard(t *testing.T) {
 }
 
 func TestPackageWildcard(t *testing.T) {
-	result, err := dots.Resolve([]string{"github.com/revive-lint/dots/fixtures/pkg/foo/...", "github.com/revive-lint/dots/fixtures/pkg/baz"}, []string{})
+	t.Chdir("testdata")
+
+	result, err := dots.Resolve([]string{"github.com/revive-lint/dots/testdata/fixtures/pkg/foo/...", "github.com/revive-lint/dots/testdata/fixtures/pkg/baz"}, []string{})
 	files := []string{
 		"baz1.go",
 		"baz2.go",
@@ -134,7 +145,9 @@ func TestPackageWildcard(t *testing.T) {
 }
 
 func TestPackageWildcardWithSkip(t *testing.T) {
-	result, err := dots.Resolve([]string{"github.com/revive-lint/dots/fixtures/pkg/baz"}, []string{"github.com/revive-lint/dots/fixtures/pkg/foo/..."})
+	t.Chdir("testdata")
+
+	result, err := dots.Resolve([]string{"github.com/revive-lint/dots/testdata/fixtures/pkg/baz"}, []string{"github.com/revive-lint/dots/testdata/fixtures/pkg/foo/..."})
 
 	files := []string{
 		"baz1.go",
@@ -159,6 +172,8 @@ func TestPackageWildcardWithSkip(t *testing.T) {
 }
 
 func TestComplainForMissingDirectories(t *testing.T) {
+	t.Chdir("testdata")
+
 	_, err := dots.Resolve([]string{"./fixturess"}, []string{})
 
 	if err == nil {
@@ -167,6 +182,8 @@ func TestComplainForMissingDirectories(t *testing.T) {
 }
 
 func TestComplainForMissingPackages(t *testing.T) {
+	t.Chdir("testdata")
+
 	_, err := dots.Resolve([]string{"github.com/revive-lint/bazbaz"}, []string{})
 
 	if err == nil {
@@ -175,7 +192,9 @@ func TestComplainForMissingPackages(t *testing.T) {
 }
 
 func TestResolvePackages(t *testing.T) {
-	result, err := dots.ResolvePackages([]string{"github.com/revive-lint/dots/fixtures/pkg/foo/...", "github.com/revive-lint/dots/fixtures/pkg/baz"}, []string{})
+	t.Chdir("testdata")
+
+	result, err := dots.ResolvePackages([]string{"github.com/revive-lint/dots/testdata/fixtures/pkg/foo/...", "github.com/revive-lint/dots/testdata/fixtures/pkg/baz"}, []string{})
 	if err != nil {
 		t.Fatal(err)
 	}
